@@ -1,7 +1,7 @@
 namespace widgets_wizard;
 
 import std;
-import .internal.core;
+import .internal.widgets_wizard_core;
 
 struct WizardState {
     step:        i64  = 0,
@@ -39,7 +39,7 @@ fn next_page(w: WizardState&, step_valid: bool) -> StepResult {
     if !step_valid {
         return StepResult { ok: false, rc: 3, step: w.step, completed: false };
     }
-    if core::is_last_step(w.step, w.total_steps) {
+    if widgets_wizard_core::is_last_step(w.step, w.total_steps) {
         w.completed = true;
         return StepResult { ok: true, rc: 0, step: w.step, completed: true };
     }
