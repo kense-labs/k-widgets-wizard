@@ -17,7 +17,7 @@ struct StepResult {
     completed: bool = false,
 }
 
-fn wizard_diagnostic(rc: i64) -> const u8[:] {
+inline fn wizard_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "wizard_disabled"; }
     if rc == 2 { return "invalid_wizard_bounds"; }
@@ -26,7 +26,7 @@ fn wizard_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn next_page(w: WizardState&, step_valid: bool) -> StepResult {
+inline fn next_page(w: WizardState&, step_valid: bool) -> StepResult {
     if w.disabled {
         return StepResult { ok: false, rc: 1, step: w.step, completed: w.completed };
     }
